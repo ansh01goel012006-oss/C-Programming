@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Oil Price Dashboard</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <span class="oil-icon">&#9651;</span>
+      <h1>Global Oil Price Dashboard</h1>
+    </div>
+    <div class="header-right">
+      <div class="brent-ticker">
+        <span class="label">Brent Crude</span>
+        <span class="price" id="brent-price">$--.-</span>
+        <span class="change" id="brent-change">--</span>
+      </div>
+      <div class="wti-ticker">
+        <span class="label">WTI Crude</span>
+        <span class="price" id="wti-price">$--.-</span>
+        <span class="change" id="wti-change">--</span>
+      </div>
+      <div class="update-info">
+        <span>Last updated: </span>
+        <span id="last-updated">--:--:--</span>
+        <span class="live-dot"></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="top-section">
+      <div id="map-container">
+        <div class="section-title">
+          <h2>World Oil Producers Map</h2>
+          <p class="subtitle">Click a highlighted country to see its oil price</p>
+        </div>
+        <div id="map"></div>
+      </div>
+
+      <div id="info-panel">
+        <div class="panel-header">
+          <h2>Country Details</h2>
+        </div>
+        <div id="country-detail" class="empty-state">
+          <div class="arrow-hint">&#8592;</div>
+          <p>Click a country on the map to view detailed oil price information</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-section">
+      <div id="chart-container">
+        <div class="section-title">
+          <h2>Oil Price Comparison (USD / Barrel)</h2>
+          <div class="chart-controls">
+            <button class="sort-btn active" data-sort="price-desc">&#x25BC; Price</button>
+            <button class="sort-btn" data-sort="price-asc">&#x25B2; Price</button>
+            <button class="sort-btn" data-sort="alpha">A-Z</button>
+          </div>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="oilChart"></canvas>
+        </div>
+      </div>
+
+      <div id="stats-panel">
+        <h2>Market Overview</h2>
+        <div class="stat-card">
+          <div class="stat-label">Highest Price</div>
+          <div class="stat-value" id="stat-highest">--</div>
+          <div class="stat-sub" id="stat-highest-country">--</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Lowest Price</div>
+          <div class="stat-value" id="stat-lowest">--</div>
+          <div class="stat-sub" id="stat-lowest-country">--</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Average Price</div>
+          <div class="stat-value" id="stat-avg">--</div>
+          <div class="stat-sub">All tracked countries</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Daily Production</div>
+          <div class="stat-value" id="stat-production">--</div>
+          <div class="stat-sub">Million barrels/day</div>
+        </div>
+        <div id="price-table-wrapper">
+          <h3>All Countries</h3>
+          <table id="price-table">
+            <thead>
+              <tr>
+                <th>Country</th>
+                <th>Grade</th>
+                <th>Price</th>
+                <th>Change</th>
+              </tr>
+            </thead>
+            <tbody id="price-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Data simulated for demonstration. Prices in USD per barrel. Updates every 15 seconds. &copy; 2026 Global Oil Price Dashboard</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
