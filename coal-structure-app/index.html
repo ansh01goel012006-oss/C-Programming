@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coal Structure Explorer</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <h1>⛏️ Coal Structure Explorer</h1>
+    <p class="tagline">An interactive guide to how coal forms, what it's made of, and why every seam is different.</p>
+  </div>
+  <nav class="site-nav">
+    <a href="#formation">Formation</a>
+    <a href="#seam">Seam Structure</a>
+    <a href="#macerals">Macerals</a>
+    <a href="#chemistry">Chemical Structure</a>
+    <a href="#comparison">Rank Comparison</a>
+    <a href="#quiz">Quiz</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============ FORMATION ============ -->
+  <section id="formation" class="section">
+    <h2>1. How Coal Forms — Coalification</h2>
+    <p class="section-intro">
+      Coal begins as dead plant matter in swamps that is buried before it fully decays.
+      Over millions of years, rising heat and pressure drive off water and volatile
+      compounds, and the leftover material becomes progressively richer in carbon.
+      This slow transformation is called <strong>coalification</strong>, and it happens in
+      stages, called <strong>ranks</strong>. Drag the slider to move through them.
+    </p>
+
+    <div class="rank-slider-wrap">
+      <input type="range" id="rankSlider" min="0" max="4" step="1" value="0">
+      <div class="rank-slider-labels">
+        <span>Peat</span>
+        <span>Lignite</span>
+        <span>Sub-bituminous</span>
+        <span>Bituminous</span>
+        <span>Anthracite</span>
+      </div>
+    </div>
+
+    <div class="rank-card" id="rankCard">
+      <!-- filled by JS -->
+    </div>
+  </section>
+
+  <!-- ============ SEAM STRUCTURE ============ -->
+  <section id="seam" class="section">
+    <h2>2. Macroscopic Structure — Inside a Coal Seam</h2>
+    <p class="section-intro">
+      If you look at a freshly cut coal face, it isn't uniform — it's made of stacked
+      horizontal bands with different luster and hardness, called <strong>lithotypes</strong>.
+      Click a band in the seam cross-section below to learn what it's made of.
+    </p>
+
+    <div class="seam-diagram-wrap">
+      <svg id="seamSvg" viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Coal seam cross-section">
+        <defs>
+          <pattern id="clarainPattern" width="20" height="10" patternUnits="userSpaceOnUse">
+            <rect width="20" height="10" fill="#241d17"></rect>
+            <rect width="20" height="5" fill="#3d3128"></rect>
+          </pattern>
+          <pattern id="fusainPattern" width="16" height="16" patternUnits="userSpaceOnUse">
+            <rect width="16" height="16" fill="#4a4038"></rect>
+            <circle cx="4" cy="4" r="1.4" fill="#6b6258"></circle>
+            <circle cx="12" cy="9" r="1.1" fill="#2c2823"></circle>
+            <circle cx="7" cy="13" r="1.3" fill="#6b6258"></circle>
+          </pattern>
+        </defs>
+        <!-- roof rock -->
+        <rect x="40" y="20" width="520" height="40" fill="#7a8a99"></rect>
+        <text x="50" y="45" class="svg-label light">Roof rock (shale)</text>
+
+        <!-- coal seam bands: id data-band -->
+        <g id="bandGroup"></g>
+
+        <!-- floor rock -->
+        <rect x="40" y="300" width="520" height="40" fill="#8a7458"></rect>
+        <text x="50" y="325" class="svg-label light">Floor rock (seatearth)</text>
+      </svg>
+    </div>
+
+    <div class="band-info" id="bandInfo">
+      <p class="placeholder">Click a band above to see what it's made of.</p>
+    </div>
+  </section>
+
+  <!-- ============ MACERALS ============ -->
+  <section id="macerals" class="section">
+    <h2>3. Macerals — Coal's Microscopic Building Blocks</h2>
+    <p class="section-intro">
+      Under a microscope, coal is made of organic particles called <strong>macerals</strong> —
+      the coal equivalent of minerals in a rock. Every maceral comes from a different
+      original plant tissue, which gives it its own chemistry and appearance.
+      Click a card to flip it.
+    </p>
+
+    <div class="maceral-grid" id="maceralGrid"></div>
+  </section>
+
+  <!-- ============ CHEMICAL STRUCTURE ============ -->
+  <section id="chemistry" class="section">
+    <h2>4. Chemical Structure — The Coal Macromolecule</h2>
+    <p class="section-intro">
+      Coal is not one molecule but a tangled, cross-linked network of small
+      <strong>aromatic clusters</strong> (ring systems) joined by <strong>aliphatic bridges</strong>
+      and decorated with <strong>functional groups</strong>. As rank increases, the bridges
+      break down, water and oxygen groups are lost, and the aromatic clusters fuse
+      into larger sheets — this diagram updates to match the rank you picked above.
+      Hover over a part for details.
+    </p>
+
+    <div class="chem-wrap">
+      <svg id="chemSvg" viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simplified coal macromolecule diagram"></svg>
+      <div class="chem-readout" id="chemReadout"></div>
+    </div>
+    <div class="chem-tooltip" id="chemTooltip"></div>
+  </section>
+
+  <!-- ============ RANK COMPARISON ============ -->
+  <section id="comparison" class="section">
+    <h2>5. Rank Comparison — Proximate &amp; Ultimate Analysis</h2>
+    <p class="section-intro">
+      "Proximate analysis" breaks coal down into moisture, volatile matter, fixed carbon
+      and ash. "Ultimate analysis" gives its elemental makeup. Together they explain why
+      anthracite burns hotter and cleaner than peat.
+    </p>
+
+    <div class="chart-wrap">
+      <svg id="chartSvg" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar chart comparing coal ranks"></svg>
+      <div class="legend" id="chartLegend"></div>
+    </div>
+
+    <div class="table-wrap">
+      <table id="compareTable">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Moisture %</th>
+            <th>Volatile Matter %</th>
+            <th>Fixed Carbon %</th>
+            <th>Ash %</th>
+            <th>Carbon % (dry)</th>
+            <th>Calorific Value (MJ/kg)</th>
+          </tr>
+        </thead>
+        <tbody id="compareTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section id="quiz" class="section">
+    <h2>6. Test Yourself</h2>
+    <p class="section-intro">Six questions covering everything above.</p>
+
+    <div id="quizApp">
+      <div class="quiz-progress">
+        <span id="quizProgressText">Question 1 of 6</span>
+        <span id="quizScoreText">Score: 0</span>
+      </div>
+      <div class="quiz-question" id="quizQuestion"></div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <div class="quiz-controls">
+        <button id="quizNextBtn" disabled>Next</button>
+        <button id="quizRestartBtn" class="hidden">Restart Quiz</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>Built as a self-contained, offline-friendly reference — no external libraries, fonts, or network calls.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
